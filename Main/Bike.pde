@@ -6,8 +6,8 @@ class Bike {
   char sex;
   char helmet;
   color colour;
-  
-  Bike(PVector pos,int hour,String type,char sex,char helmet) {
+
+  Bike(PVector pos, int hour, String type, char sex, char helmet) {
     this.pos  = pos;
     this.hour = hour;
     this.type = type;
@@ -15,7 +15,7 @@ class Bike {
     this.helmet = helmet;
   }
 
-  void showMensBike(){
+  void showMensBike() {
     float diameter = this.bikeSize;
     float x = this.pos.x;
     float y = this.pos.y;
@@ -53,7 +53,7 @@ class Bike {
       (centre.y) + r*sin(0.0f)
       );
 
-    float angle = PI/4;
+    float angle = PI/2;
     // draw lines from the core of circle to the edge of the wheel
 
     for (float theta = angle; theta <= 2*PI+angle; theta+=angle) {
@@ -106,7 +106,7 @@ class Bike {
       );
     fill(255);
     stroke(0);
-    
+
     // handbar
     rect(x+diameter*barHeight, y-diameter*barHeight, diameter/2, diameter/10);
 
@@ -117,5 +117,28 @@ class Bike {
     circle(x+diameter-(diameter/4), y, diameter/2);
     circle(x+diameter-(diameter/4), y, diameter/4);
     // curved step-through tube
+  }
+
+  void display() {
+    if (sex == 'M' || sex == 'm') {
+      showMensBike();
+    } else {
+      showLadiesBike();
+    }
+    drawHelmet();
+  }
+  
+  void drawHelmet() {
+    if (helmet == 'Y' || helmet == 'y') { 
+      pushStyle();
+      fill(0, 200, 0); // green
+      stroke(0);
+      float seatX = this.pos.x;
+      float seatY = this.pos.y - this.bikeSize;
+      float helmetY = seatY - (this.bikeSize * 0.4); 
+      float helmetSize = this.bikeSize * 0.5;
+      arc(seatX, helmetY, helmetSize, helmetSize, PI, TWO_PI, CHORD);
+      popStyle();
+    }
   }
 }

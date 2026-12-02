@@ -1,18 +1,22 @@
 class Bike {
   PVector pos;
-  float bikeSize = 50;
+  float bikeSize;
   int hour;
   String type;
   char sex;
   char helmet;
   color colour;
 
-  Bike(PVector pos, int hour, String type, char sex, char helmet) {
+  float speed;
+
+  Bike(PVector pos, int hour, String type, char sex, char helmet, float bikeSize) {
     this.pos  = pos;
     this.hour = hour;
     this.type = type;
     this.sex = sex;
     this.helmet = helmet;
+    this.bikeSize = bikeSize;
+    this.speed = random(1.4, 2.5);
   }
 
   void showMensBike() {
@@ -66,18 +70,20 @@ class Bike {
   }
   // move
   void move() {
-    float dx = random(1.4, 2.5);
-    this.pos.x += dx;
+    this.pos.x += this.speed;
+    if (this.pos.x > width + this.bikeSize * 2) {
+      this.pos.x = -this.bikeSize * 2;
+    }
   }
 
-  //// todo
+
   void showLadiesBike() {
-    //  // find the intersection of the lines bike frame (middle) and bike seat
-    //  // create a curve from that point to the hand bar
+
     float diameter = this.bikeSize;
     float x = this.pos.x;
     float y = this.pos.y;
     float barHeight = 1.5;
+
     // frame
     line(x+diameter*2, y, x+diameter*barHeight, y-diameter*barHeight); // right
 
@@ -98,12 +104,17 @@ class Bike {
     // handlebars
     float handleX = x + diameter * barHeight;
     float handleY = y - diameter * barHeight;
+    pushStyle();
+    stroke(255, 182, 193);
+    strokeWeight(2);
     bezier(
       seatX, seatY,
-      seatX + diameter+10, seatY + 50, // control point 1
-      handleX - diameter, handleY + 50, // control point 2
+      seatX + diameter+10, seatY + 20, // control point 1
+      handleX - diameter, handleY + 20, // control point 2
       handleX, handleY
       );
+    popStyle();
+
     fill(255);
     stroke(0);
 
@@ -127,15 +138,15 @@ class Bike {
     }
     drawHelmet();
   }
-  
+
   void drawHelmet() {
-    if (helmet == 'Y' || helmet == 'y') { 
+    if (helmet == 'Y' || helmet == 'y') {
       pushStyle();
       fill(0, 200, 0); // green
       stroke(0);
       float seatX = this.pos.x;
       float seatY = this.pos.y - this.bikeSize;
-      float helmetY = seatY - (this.bikeSize * 0.4); 
+      float helmetY = seatY - (this.bikeSize * 0.4);
       float helmetSize = this.bikeSize * 0.5;
       arc(seatX, helmetY, helmetSize, helmetSize, PI, TWO_PI, CHORD);
       popStyle();

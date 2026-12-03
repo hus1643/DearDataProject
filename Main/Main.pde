@@ -1,10 +1,13 @@
-PVector pos; //<>// //<>//
+PVector pos;  //<>//
 PVector initBike;
 Bike []bikes;
 String[] lines, tokens;
 // raod markings
-float roadTop = 85, roadMid = 345, roadBot = 540;
+float roadTop = height * 0.142;
+float roadMid = height * 0.575;
+float roadBot = height * 0.90;
 Dashboard view;
+
 void setup() {
   size(800, 600);
   frameRate(60);
@@ -37,40 +40,19 @@ void setup() {
     }
 
     pos = new PVector(random(-width * 1.8, width), laneY);
-    bikes[i - 1] = new Bike(pos, hour, type, sex, helmet,scaledBikeSize);
+    bikes[i - 1] = new Bike(pos, hour, type, sex, helmet, scaledBikeSize);
   }
 }
 
 void draw() {
   background(230);
   //randomSeed(42);
-  drawRoad();
+  view.drawRoad();
+  
   for (Bike b : bikes) {
     if (b != null && view.isVisible(b)) {
       b.display();
       b.move();
     }
   }
-}
-
-void drawRoad() {
-  pushStyle();
-  rectMode(CORNER);
-  noStroke();
-  fill(170); // Asphalt
-  rect(0, roadTop, width, roadBot - roadTop);
-
-  // Top & bottom borders
-  stroke(255);
-  strokeWeight(2);
-  line(0, roadTop, width, roadTop);
-  line(0, roadBot, width, roadBot);
-
-  // Dashed yellow center line
-  stroke(255, 204, 0);
-  float dash = width * 0.03;
-  for (float x = 0; x < width; x += dash * 2) {
-    line(x, roadMid, x + dash, roadMid);
-  }
-  popStyle();
 }

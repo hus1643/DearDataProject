@@ -5,8 +5,6 @@ class Bike {
   String type;
   char sex;
   char helmet;
-  color colour;
-
   float speed;
 
   Bike(PVector pos, int hour, String type, char sex, char helmet, float bikeSize) {
@@ -44,10 +42,9 @@ class Bike {
 
   // add spokes to the wheels
   void drawSpoke(PVector centre, float r) {
-    PVector core = new PVector(
-      (centre.x-r) + r*cos(0.0f),
-      (centre.y) + r*sin(0.0f)
-      );
+    PVector core = new PVector((
+      centre.x - r) + r * cos(0.0f),
+      (centre.y) + r * sin(0.0f));
 
     float angle = PI/2;
     // draw lines from the core of circle to the edge of the wheel
@@ -169,7 +166,7 @@ class Bike {
     if (type != null && type.equalsIgnoreCase("Electric")) {
       fill(255, 255, 0); // yellow
     } else {
-      fill(255); // default white
+      fill(255); // default
     }
   }
 }

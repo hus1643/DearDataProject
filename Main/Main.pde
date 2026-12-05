@@ -5,7 +5,7 @@ boolean isPaused = false;
 Bike selectedBike = null;
 
 void setup() {
-  size(1400, 1200);
+  size(1400, 1000);
   frameRate(60);
   rectMode(CENTER);
 
@@ -19,20 +19,22 @@ void setup() {
 }
 
 void draw() {
-  background(230);
+  background(240);
   view.drawRoad();
   view.drawFPS();
 
   Bike hoveredBike = null;
 
   for (Bike b : bikes) {
-    if (b != null && view.isVisible(b)) {
-      b.display();
+    if (b != null) {
       if (!isPaused) {
-        b.move();
+        b.move(); 
       }
-      if (b.isMouseOver()) {
-        hoveredBike = b;
+      if (view.isVisible(b)) {
+        b.display(); 
+        if (b.isMouseOver()) {
+          hoveredBike = b;
+        }
       }
     }
   }

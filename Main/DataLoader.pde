@@ -5,7 +5,7 @@ class DataLoader {
     Bike[] bikes = new Bike[lines.length - 1];
 
     float scaledBikeSize = height * 0.036;
-    float topPadding = scaledBikeSize * 1.7;    
+    float topPadding = scaledBikeSize * 1.7;
     float bottomPadding = scaledBikeSize * 0.6;
 
     for (int i = 1; i < lines.length; i++) {
@@ -16,8 +16,8 @@ class DataLoader {
       char helmet = trim(tokens[3]).charAt(0);
 
       boolean isRush = (hour == 8 || hour == 16);
-      float laneY = isRush 
-        ? random(roadTop + topPadding, roadMid - bottomPadding) 
+      float laneY = isRush
+        ? random(roadTop + topPadding, roadMid - bottomPadding)
         : random(roadMid + topPadding, roadBot - bottomPadding);
 
       PVector pos = new PVector(random(-width * 1.8, width), laneY);

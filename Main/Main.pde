@@ -1,15 +1,14 @@
-PVector pos;  //<>//
+PVector pos; //<>//
 PVector initBike;
 Bike []bikes;
 String[] lines, tokens;
 // raod markings
-float roadTop = height * 0.142;
-float roadMid = height * 0.575;
-float roadBot = height * 0.90;
+float roadTop, roadMid, roadBot;
 Dashboard view;
-
+boolean isPaused = false;
+Bike selectedBike = null;
 void setup() {
-  size(800, 600);
+  size(1400, 1200);
   frameRate(60);
   rectMode(CENTER);
   view = new Dashboard();
@@ -43,16 +42,55 @@ void setup() {
     bikes[i - 1] = new Bike(pos, hour, type, sex, helmet, scaledBikeSize);
   }
 }
-
 void draw() {
   background(230);
-  //randomSeed(42);
   view.drawRoad();
-  
+  view.drawFPS();
+
+  Bike hoveredBike = null;
+
   for (Bike b : bikes) {
     if (b != null && view.isVisible(b)) {
       b.display();
-      b.move();
+      if (!isPaused) {
+        b.move();
+      }
+      if (b.isMouseOver()) {
+        hoveredBike = b;
+      }
     }
   }
+
+  // Draw the locked tooltip that follows the clicked bike
+  if (selectedBike != null && view.isVisible(selectedBike)) {
+    view.drawTooltip(selectedBike, true);
+  }
+
+  // show hover preview if hovering over a different bike
+  if (hoveredBike != null && hoveredBike != selectedBike) {
+    view.drawTooltip(hoveredBike, false);
+  }
+}
+void keyPressed() {
+  if (key == '0') {
+    view.mode = 0; // Show All
+  } else if (key == '1') {
+    view.mode = 1; // Rush Hour only (top lane)
+  } else if (key == '2') {
+    view.mode = 2; // Non-Rush only (bottom lane)
+  } else if (key == ' ') {
+    isPaused = !isPaused; // Toggle true/false
+  }
+}
+void mousePressed() {
+  Bike clicked = null;
+  
+  for (Bike b : bikes) {
+    if (b != null && view.isVisible(b) && b.isMouseOver()) {
+      clicked = b;
+      break;
+    }
+  }
+  
+  selectedBike = clicked;
 }

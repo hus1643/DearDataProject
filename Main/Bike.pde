@@ -31,16 +31,8 @@ class Bike {
     // handbar
     rect(x+diameter*barHeight, y-diameter*barHeight, diameter/2, diameter/10);
 
-    // rear wheel
-    PVector rearWheel = new PVector(x, y);
-    circle(rearWheel.x, rearWheel.y, diameter);
-    circle(rearWheel.x, rearWheel.y, diameter/5);
-    drawSpoke(rearWheel, diameter/2);
-    //front wheel
-    circle(x+diameter*2, y, diameter);
-    PVector frontWheel = new PVector(x+diameter*2, y);
-    circle(frontWheel.x, frontWheel.y, diameter/5);
-    drawSpoke(frontWheel, diameter/2);
+    // wheel
+    drawWheels();
     stroke(0);
     //seat
     line(x+diameter-(diameter/4), y, x, y-diameter);
@@ -76,6 +68,12 @@ class Bike {
     }
   }
 
+  boolean isMouseOver() {
+    return mouseX >= pos.x - bikeSize/2 &&
+      mouseX <= pos.x + bikeSize * 2.5 &&
+      mouseY >= pos.y - bikeSize * 1.8 &&
+      mouseY <= pos.y + bikeSize/2;
+  }
 
   void showLadiesBike() {
 
@@ -87,24 +85,14 @@ class Bike {
     // frame
     line(x+diameter*2, y, x+diameter*barHeight, y-diameter*barHeight); // right
 
-    // rear wheel
-    PVector rearWheel = new PVector(x, y);
-    circle(rearWheel.x, rearWheel.y, diameter);
-    circle(rearWheel.x, rearWheel.y, diameter/5);
-    drawSpoke(rearWheel, diameter/2);
-    //front wheel
-    circle(x+diameter*2, y, diameter);
-    PVector frontWheel = new PVector(x+diameter*2, y);
-    circle(frontWheel.x, frontWheel.y, diameter/5);
-    drawSpoke(frontWheel, diameter/2);
-    noFill();
-
     float seatX = x;
     float seatY = y - diameter;
     // handlebars
     float handleX = x + diameter * barHeight;
     float handleY = y - diameter * barHeight;
+    drawWheels();
     pushStyle();
+    noFill();
     stroke(255, 182, 193);
     strokeWeight(2);
     bezier(
@@ -115,6 +103,7 @@ class Bike {
       );
     popStyle();
 
+    pushStyle();
     fill(255);
     stroke(0);
 
@@ -128,6 +117,30 @@ class Bike {
     circle(x+diameter-(diameter/4), y, diameter/2);
     circle(x+diameter-(diameter/4), y, diameter/4);
     // curved step-through tube
+    popStyle();
+  }
+  void drawWheels() {
+    pushStyle();
+    setWheelColor();
+    stroke(0);
+
+    float diameter = this.bikeSize;
+    float x = this.pos.x;
+    float y = this.pos.y;
+
+    // rear wheel
+    PVector rearWheel = new PVector(x, y);
+    circle(rearWheel.x, rearWheel.y, diameter);
+    circle(rearWheel.x, rearWheel.y, diameter/5);
+    drawSpoke(rearWheel, diameter/2);
+
+    // front wheel
+    PVector frontWheel = new PVector(x+diameter*2, y);
+    circle(frontWheel.x, frontWheel.y, diameter);
+    circle(frontWheel.x, frontWheel.y, diameter/5);
+    drawSpoke(frontWheel, diameter/2);
+
+    popStyle();
   }
 
   void display() {
@@ -150,6 +163,13 @@ class Bike {
       float helmetSize = this.bikeSize * 0.5;
       arc(seatX, helmetY, helmetSize, helmetSize, PI, TWO_PI, CHORD);
       popStyle();
+    }
+  }
+  void setWheelColor() {
+    if (type != null && type.equalsIgnoreCase("Electric")) {
+      fill(255, 255, 0); // yellow
+    } else {
+      fill(255); // default white
     }
   }
 }

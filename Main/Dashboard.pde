@@ -1,6 +1,5 @@
 class Dashboard {
   int mode = 0; // 0 = All, 1 = Rush Hour, 2 = Non-Rush
-
   boolean isVisible(Bike b) {
     boolean isRush = (b.hour == 8 || b.hour == 16);
     if (mode == 1) return isRush;
@@ -29,8 +28,8 @@ class Dashboard {
     }
     popStyle();
   }
-  
-void drawTooltip(Bike b, boolean isLocked) {
+
+  void drawTooltip(Bike b, boolean isLocked) {
     pushStyle();
     // Highlight box around the bike
     noFill();
@@ -63,7 +62,7 @@ void drawTooltip(Bike b, boolean isLocked) {
     text("Helmet: " + (b.helmet == 'Y' ? "Yes" : "No"), boxX + 10, boxY + 74);
     popStyle();
   }
-  
+
   void drawFPS() {
     pushStyle();
     fill(30);
@@ -72,5 +71,4 @@ void drawTooltip(Bike b, boolean isLocked) {
     text("FPS: " + nf(frameRate, 0, 1), width - 20, 15);
     popStyle();
   }
-  
 }

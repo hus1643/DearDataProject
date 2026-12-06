@@ -17,12 +17,16 @@ class Bike {
     this.speed = random(1.4, 2.5);
   }
 
-  void showMensBike() {
+void showMensBike() {
+    pushStyle();
+    fill(255);
+    stroke(0);
+
     float diameter = this.bikeSize;
     float x = this.pos.x;
     float y = this.pos.y;
     float barHeight = 1.5;
-    //line(x, y, x+50, y);
+
     // frame
     line(x, y, x+diameter*barHeight, y-diameter*barHeight); // middle
     line(x+diameter*2, y, x+diameter*barHeight, y-diameter*barHeight); // right
@@ -38,6 +42,8 @@ class Bike {
     //pedals
     circle(x+diameter-(diameter/4), y, diameter/2);
     circle(x+diameter-(diameter/4), y, diameter/4);
+
+    popStyle();
   }
 
   // add spokes to the wheels
@@ -92,12 +98,12 @@ class Bike {
     noFill();
     stroke(255, 182, 193);
     strokeWeight(2);
-    bezier(
-      seatX, seatY,
-      seatX + diameter+10, seatY + 20, // control point 1
-      handleX - diameter, handleY + 20, // control point 2
-      handleX, handleY
-      );
+bezier(
+  seatX, seatY,
+  seatX + diameter * 1.28, seatY + diameter * 0.55, // control point 1
+  handleX - diameter,      handleY + diameter * 0.55, // control point 2
+  handleX, handleY
+);
     popStyle();
 
     pushStyle();

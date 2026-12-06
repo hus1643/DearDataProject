@@ -1,17 +1,16 @@
 class Dashboard {
-  int mode = 0; // 0 = All, 1 = Rush Hour, 2 = Non-Rush
+  int mode = 0; // 0 = All, 1 = 08:00 Rush, 2 = 16:00 Rush, 3 = Off-Peak
 
-  boolean isVisible(Bike b) {
-    // Skip bikes completely off-screen
-    if (b.pos.x + b.bikeSize * 3 < 0 || b.pos.x - b.bikeSize > width) {
-      return false;
-    }
-
-    boolean isRush = (b.hour == 8 || b.hour == 16);
-    if (mode == 1) return isRush;
-    if (mode == 2) return !isRush;
-    return true;
+boolean isVisible(Bike b) {
+  if (b.pos.x + b.bikeSize * 3 < 0 || b.pos.x - b.bikeSize > width) {
+    return false;
   }
+
+  if (mode == 1) return b.hour == 8;                       // Morning Rush
+  if (mode == 2) return b.hour == 16;                      // Afternoon Rush
+  if (mode == 3) return (b.hour != 8 && b.hour != 16);     // Off-Peak
+  return true;                                             // mode == 0 (All)
+}
 
   void drawRoad() {
     pushStyle();
@@ -26,14 +25,34 @@ class Dashboard {
     line(0, roadTop, width, roadTop);
     line(0, roadBot, width, roadBot);
 
-    // Dashed yellow center line
-    stroke(255, 204, 0);
+    float laneHeight = (roadBot - roadTop) / 3.0;
     float dash = width * 0.03;
-    for (float x = 0; x < width; x += dash * 2) {
-      line(x, roadMid, x + dash, roadMid);
+
+    // Two dashed yellow dividers for 3 lanes
+    stroke(255, 204, 0);
+    for (int i = 1; i <= 2; i++) {
+      float y = roadTop + laneHeight * i;
+      for (float x = 0; x < width; x += dash * 2) {
+        line(x, y, x + dash, y);
+      }
     }
+
+    // Lane labels on the left
+    String[] labels = {
+      "Lane 1: Morning Rush (08:00)",
+      "Lane 2: Afternoon Rush (16:00)",
+      "Lane 3: Off-Peak (07:00 - 17:00)"
+    };
+    fill(255, 220);
+    textSize(14);
+    textAlign(LEFT, TOP);
+    for (int i = 0; i < 3; i++) {
+      text(labels[i], 16, roadTop + laneHeight * i + 10);
+    }
+
     popStyle();
   }
+
 
   void drawTooltip(Bike b, boolean isLocked) {
     pushStyle();

@@ -6,22 +6,22 @@ Bike selectedBike = null;
 
 void setup() {
   size(1400, 1000);
-  frameRate(60);
+  
   rectMode(CENTER);
 
   view = new Dashboard();
   roadTop = height * 0.1;
-  roadMid = height * 0.5;
   roadBot = height * 0.9;
 
   DataLoader loader = new DataLoader();
-  bikes = loader.loadBikes("data.csv", roadTop, roadMid, roadBot);
+  bikes = loader.loadBikes("data.csv", roadTop, roadBot);
 }
 
 void draw() {
   background(240);
   view.drawRoad();
   view.drawFPS();
+  randomSeed(42);
 
   Bike hoveredBike = null;
 
@@ -55,6 +55,8 @@ void keyPressed() {
     view.mode = 1;
   } else if (key == '2') {
     view.mode = 2;
+  } else if (key == '3') {
+    view.mode = 3;
   } else if (key == ' ') {
     isPaused = !isPaused;
   }

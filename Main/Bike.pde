@@ -17,7 +17,7 @@ class Bike {
     this.speed = random(1.4, 2.5);
   }
 
-void showMensBike() {
+  void showMensBike() {
     pushStyle();
     fill(255);
     stroke(0);
@@ -86,6 +86,7 @@ void showMensBike() {
     float barHeight = 1.5;
 
     // frame
+    stroke(0);
     line(x+diameter*2, y, x+diameter*barHeight, y-diameter*barHeight); // right
 
     float seatX = x;
@@ -98,12 +99,12 @@ void showMensBike() {
     noFill();
     stroke(255, 182, 193);
     strokeWeight(2);
-bezier(
-  seatX, seatY,
-  seatX + diameter * 1.28, seatY + diameter * 0.55, // control point 1
-  handleX - diameter,      handleY + diameter * 0.55, // control point 2
-  handleX, handleY
-);
+    bezier(
+      seatX, seatY,
+      seatX + diameter * 1.28, seatY + diameter * 0.55, // control point 1
+      handleX - diameter, handleY + diameter * 0.55, // control point 2
+      handleX, handleY
+      );
     popStyle();
 
     pushStyle();

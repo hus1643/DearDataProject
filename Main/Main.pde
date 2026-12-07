@@ -22,8 +22,6 @@ void draw() {
   view.drawRoad();
   view.drawHUD(bikes);
   view.drawFPS();
-  
-  randomSeed(42);
 
   Bike hoveredBike = null;
 
@@ -50,6 +48,13 @@ void draw() {
   }
 }
 
+void keyPressed() {
+  if (key == '0') view.mode = 0;
+  else if (key == '1') view.mode = 1;
+  else if (key == '2') view.mode = 2;
+  else if (key == '3') view.mode = 3;
+  else if (key == ' ') isPaused = !isPaused;
+}
 
 void mousePressed() {
   if (view.handleHUDClick()) return;

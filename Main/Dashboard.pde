@@ -1,16 +1,16 @@
 class Dashboard {
   int mode = 0; // 0 = All, 1 = 08:00 Rush, 2 = 16:00 Rush, 3 = Off-Peak
 
-boolean isVisible(Bike b) {
-  if (b.pos.x + b.bikeSize * 3 < 0 || b.pos.x - b.bikeSize > width) {
-    return false;
-  }
+  boolean isVisible(Bike b) {
+    if (b.pos.x + b.bikeSize * 3 < 0 || b.pos.x - b.bikeSize > width) {
+      return false;
+    }
 
-  if (mode == 1) return b.hour == 8;                       // Morning Rush
-  if (mode == 2) return b.hour == 16;                      // Afternoon Rush
-  if (mode == 3) return (b.hour != 8 && b.hour != 16);     // Off-Peak
-  return true;                                             // mode == 0 (All)
-}
+    if (mode == 1) return b.hour == 8;                       // Morning Rush
+    if (mode == 2) return b.hour == 16;                      // Afternoon Rush
+    if (mode == 3) return (b.hour != 8 && b.hour != 16);     // Off-Peak
+    return true;                                             // mode == 0 (All)
+  }
 
   void drawRoad() {
     pushStyle();
@@ -44,7 +44,7 @@ boolean isVisible(Bike b) {
       "Lane 3: Off-Peak (07:00 - 17:00)"
     };
     fill(255, 220);
-    textSize(14);
+    textSize(24);
     textAlign(LEFT, TOP);
     for (int i = 0; i < 3; i++) {
       text(labels[i], 16, roadTop + laneHeight * i + 10);
@@ -80,7 +80,7 @@ boolean isVisible(Bike b) {
 
     // CSV details
     fill(255);
-    textSize(12);
+    textSize(22);
     text("Type: " + b.type, boxX + 10, boxY + 20);
     text("Hour: " + b.hour + ":00", boxX + 10, boxY + 38);
     text("Rider: " + (b.sex == 'M' ? "Male" : "Female"), boxX + 10, boxY + 56);
@@ -88,7 +88,7 @@ boolean isVisible(Bike b) {
     popStyle();
   }
 
-void drawHUD(Bike[] bikes) {
+  void drawHUD(Bike[] bikes) {
     pushStyle();
     rectMode(CORNER);
 
@@ -125,7 +125,7 @@ void drawHUD(Bike[] bikes) {
 
     fill(255);
     textAlign(LEFT, CENTER);
-    textSize(19);
+    textSize(44);
     text("CYCLE FLOW MONITOR", 40, topH * 0.33);
 
     // Interactive Filter Pills (Clickable + Keyboard synced)
@@ -133,7 +133,7 @@ void drawHUD(Bike[] bikes) {
     float px = 24;
     float py = topH * 0.56;
     float ph = 24;
-    textSize(11);
+    textSize(24);
     for (int i = 0; i < 4; i++) {
       float pw = textWidth(pillLabels[i]) + 22;
       boolean isSelected = (mode == i);
@@ -147,7 +147,7 @@ void drawHUD(Bike[] bikes) {
       px += pw + 8;
     }
 
-    // Speedometer-style Helmet Gauge Arc (Center-Right)
+    // Speedometer-style Helmet Gauge Arc
     float gaugeX = width * 0.56;
     float gaugeY = topH * 0.62;
     float helmetRatio = activeTotal > 0 ? (float) activeHelmets / activeTotal : 0;
@@ -160,10 +160,10 @@ void drawHUD(Bike[] bikes) {
 
     fill(255);
     textAlign(CENTER, CENTER);
-    textSize(13);
+    textSize(23);
     text(round(helmetRatio * 100) + "%", gaugeX, gaugeY - 4);
     fill(160, 175, 195);
-    textSize(10);
+    textSize(20);
     text("HELMETS", gaugeX, gaugeY + 12);
 
     // Visual Gender Split Bar (Right of Gauge)
@@ -173,10 +173,10 @@ void drawHUD(Bike[] bikes) {
     float maleRatio = activeTotal > 0 ? (float) activeMale / activeTotal : 0.5;
     fill(160, 175, 195);
     textAlign(LEFT, BOTTOM);
-    textSize(10);
+    textSize(17);
     text("MALE " + activeMale, barX, barY - 4);
     textAlign(RIGHT, BOTTOM);
-    text("FEMALE " + (activeTotal - activeMale), barX + barW, barY - 4);
+    text("  FEMALE  " + (activeTotal - activeMale), barX + barW, barY - 4);
 
     noStroke();
     fill(255, 182, 193); // Female pink
@@ -187,12 +187,12 @@ void drawHUD(Bike[] bikes) {
     // Active Count & Electric Badge
     fill(255);
     textAlign(LEFT, CENTER);
-    textSize(13);
+    textSize(23);
     text("RIDERS: " + activeTotal + "/" + bikes.length, barX + barW + 24, topH * 0.36);
     fill(255, 235, 60);
-    text("⚡ ELECTRIC: " + activeElectric, barX + barW + 24, topH * 0.68);
+    text("ELECTRIC: " + activeElectric, barX + barW + 24, topH * 0.68);
 
-    // --- 2. IN-LANE ROADSIDE TELEMETRY CARDS (Right edge of each lane) ---
+    // IN-LANE ROADSIDE TELEMETRY CARDS (Right edge of each lane) ---
     float laneH = (roadBot - roadTop) / 3.0;
     for (int i = 0; i < 3; i++) {
       boolean laneActive = (mode == 0 || mode == i + 1);
@@ -208,23 +208,18 @@ void drawHUD(Bike[] bikes) {
 
       fill(laneActive ? color(255) : color(150));
       textAlign(LEFT, TOP);
-      textSize(18);
+      textSize(28);
       text(laneTotals[i] + " bikes", cx + 10, cy + 7);
-
-      fill(laneActive ? color(120, 235, 150) : color(130));
-      textSize(11);
-      int lPct = laneTotals[i] > 0 ? round((laneHelmets[i] * 100.0) / laneTotals[i]) : 0;
-      text(lPct + "% helmet  •  " + laneElectric[i] + "⚡", cx + 10, cy + 31);
     }
 
-    // --- 3. BOTTOM ANNOTATED BIKE BLUEPRINT KEY (roadBot + 8 to height) ---
+    //3. BOTTOM ANNOTATED BIKE BLUEPRINT KEY (roadBot + 8 to height)
     float botY = roadBot + 8;
     float botH = height - botY;
     fill(28, 32, 38);
     noStroke();
     rect(0, botY, width, botH);
 
-    // Draw an annotated sample mini-bike on the bottom-left as a visual key
+    // annotated sample mini-bike on the bottom-left as a visual key
     float bx = 55;
     float by = botY + botH * 0.66;
     float bd = 20;
@@ -254,11 +249,11 @@ void drawHUD(Bike[] bikes) {
     // Callout Labels next to the blueprint bike
     fill(220);
     textAlign(LEFT, CENTER);
-    textSize(12);
-    text("← Green Arc = Helmet   |   Pink Curve = Female / Straight = Male   |   Yellow Wheel = Electric (White = Regular)", bx + bd * 2.8, botY + botH * 0.36);
+    textSize(22);
+    text("Green Arc = Helmet   |   Pink Curve = Female / Straight = Male   |   Yellow Wheel = Electric (White = Regular)", bx + bd * 2.8, botY + botH * 0.36);
 
     fill(145, 160, 180);
-    textSize(11);
+    textSize(21);
     text("Click any pill above or press [0–3] to filter lanes   •   [Space] Pause   •   [Click Bike] Pin details", bx + bd * 2.8, botY + botH * 0.72);
 
     popStyle();
@@ -271,7 +266,7 @@ void drawHUD(Bike[] bikes) {
 
     String[] pillLabels = { "0: ALL", "1: 08:00 RUSH", "2: 16:00 RUSH", "3: OFF-PEAK" };
     float px = 24;
-    textSize(11);
+    textSize(21);
     for (int i = 0; i < 4; i++) {
       float pw = textWidth(pillLabels[i]) + 22;
       if (mouseX >= px && mouseX <= px + pw) {
@@ -288,13 +283,12 @@ void drawHUD(Bike[] bikes) {
     if (mode == 3) return (b.hour != 8 && b.hour != 16);
     return true;
   }
-   void drawFPS() {
+  void drawFPS() {
     pushStyle();
     fill(255);
-    textSize(23);
+    textSize(33);
     textAlign(RIGHT, TOP);
     text("FPS: " + nf(frameRate, 0, 1), width - 20, 15);
     popStyle();
   }
-
 }

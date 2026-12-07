@@ -5,8 +5,8 @@ boolean isPaused = false;
 Bike selectedBike = null;
 
 void setup() {
-  size(1400, 1000);
-  
+  size(1800, 1400);
+
   rectMode(CENTER);
 
   view = new Dashboard();
@@ -20,7 +20,9 @@ void setup() {
 void draw() {
   background(240);
   view.drawRoad();
+  view.drawHUD(bikes);
   view.drawFPS();
+  
   randomSeed(42);
 
   Bike hoveredBike = null;
@@ -28,10 +30,10 @@ void draw() {
   for (Bike b : bikes) {
     if (b != null) {
       if (!isPaused) {
-        b.move(); 
+        b.move();
       }
       if (view.isVisible(b)) {
-        b.display(); 
+        b.display();
         if (b.isMouseOver()) {
           hoveredBike = b;
         }
@@ -48,21 +50,9 @@ void draw() {
   }
 }
 
-void keyPressed() {
-  if (key == '0') {
-    view.mode = 0;
-  } else if (key == '1') {
-    view.mode = 1;
-  } else if (key == '2') {
-    view.mode = 2;
-  } else if (key == '3') {
-    view.mode = 3;
-  } else if (key == ' ') {
-    isPaused = !isPaused;
-  }
-}
 
 void mousePressed() {
+  if (view.handleHUDClick()) return;
   Bike clicked = null;
   for (Bike b : bikes) {
     if (b != null && view.isVisible(b) && b.isMouseOver()) {

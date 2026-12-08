@@ -3,7 +3,8 @@
 An interactive data visualization made in **Processing (Java)** that turns bicycle commuter survey data (`data.csv`, 129 rows) into an animated three-lane road with live stats.
 
 ---
-
+## Motivation
+A few months ago, I was hit by a car while cycling and sent flying. Thankfully, I was wearing a helmet and walked away with nothing worse than a bruise. That experience prompted me to collect real-world commuter data across different times of day to see how many cyclists actually prioritize safety on the road. Run the sketch to explore the patterns for yourself.
 ## How to Read the Visuals
 
 Every bike riding across the screen represents one row from `data.csv`:

@@ -1,5 +1,5 @@
 class DataLoader {
-  Bike[] loadBikes(String filename, float roadTop, float roadBot) {
+   Bike[] loadBikes(String filename, float roadTop, float roadBot) {
     String[] lines = loadStrings(filename);
     Bike[] bikes = new Bike[lines.length - 1];
 
@@ -24,7 +24,7 @@ class DataLoader {
       PVector pos = new PVector(random(-width * 1.8, width), laneY);
       bikes[i - 1] = new Bike(pos, hour, type, sex, helmet, scaledBikeSize);
     }
-
+    
     return bikes;
   }
 }

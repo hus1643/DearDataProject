@@ -5,7 +5,7 @@ boolean isPaused = false;
 Bike selectedBike = null;
 
 void setup() {
-  size(1800, 1400);
+  size(1800, 1400,P2D);
 
   rectMode(CENTER);
 

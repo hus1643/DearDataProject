@@ -48,13 +48,13 @@ class Bike {
 
   // add spokes to the wheels
   void drawSpoke(PVector centre, float r) {
+    
     PVector core = new PVector((
-      centre.x - r) + r * cos(0.0f),
-      (centre.y) + r * sin(0.0f));
+      centre.x - r) + r,
+      (centre.y));
 
-    float angle = PI/2;
+    float angle = PI/4;
     // draw lines from the core of circle to the edge of the wheel
-
     for (float theta = angle; theta <= 2*PI+angle; theta+=angle) {
       PVector spoke = new PVector(
         centre.x + r*cos(theta),
@@ -79,7 +79,6 @@ class Bike {
   }
 
   void showLadiesBike() {
-
     float diameter = this.bikeSize;
     float x = this.pos.x;
     float y = this.pos.y;
@@ -94,6 +93,7 @@ class Bike {
     // handlebars
     float handleX = x + diameter * barHeight;
     float handleY = y - diameter * barHeight;
+    
     drawWheels();
     pushStyle();
     noFill();
@@ -143,7 +143,6 @@ class Bike {
     circle(frontWheel.x, frontWheel.y, diameter);
     circle(frontWheel.x, frontWheel.y, diameter/5);
     drawSpoke(frontWheel, diameter/2);
-
     popStyle();
   }
 

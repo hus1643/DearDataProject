@@ -1,41 +1,54 @@
-# DearDataProject
-Creative coding Dear Data Project
+# Cycle Flow Monitor — Interactive Bicycle Traffic Visualization
 
-# Cyclist Traffic Data Visualization
-
-An interactive Processing sketch that visualizes cyclist traffic patterns from a CSV dataset (`data.csv`). Each cyclist is procedurally rendered based on their recorded attributes—distinguishing between bike frame styles, electric vs. standard bikes, helmet usage, and rush-hour vs. non-rush-hour travel times.
+An interactive data visualization made in **Processing (Java)** that turns bicycle commuter survey data (`data.csv`, 129 rows) into an animated three-lane road with a live stats.
 
 ---
 
-## Visual Encoding
+## How to Read the Visuals
 
-Each bike on the road represents a single row from `data.csv`:
+Every bike riding across the screen represents one row from `data.csv`:
 
-* **Frame Style:**
-  * **Standard Diamond Frame:** Male riders (`M`)
-  * **Pink Step-Through Frame:** Female riders (`F`)
-* **Wheel Color:**
-  * **Yellow Wheels:** Electric bikes (`Electric`)
-  * **White Wheels:** Standard/non-electric bikes
-* **Safety Gear:**
-  * **Green Helmet:** Drawn above the seat for riders wearing a helmet (`Y`)
-* **Road Lanes & Layout:**
-  * **Split View (Default - Mode `0`):** The road is divided by a dashed yellow line. Rush-hour cyclists (`8:00` and `16:00`) travel in the top lane, while non-rush-hour cyclists travel in the bottom lane.
-  * **Unified View (Modes `1` & `2`):** When filtering by a single time period, the center divider disappears and cyclists spread across the full width of the road.
+| Data Column | What It Looks Like | Meaning |
+| :--- | :--- | :--- |
+| **Time (`Time`)** | **Road Lane** | **Lane 1:** Morning Rush (`08:00`) • **Lane 2:** Afternoon Rush (`16:00`) • **Lane 3:** Off-Peak (`07:00`–`17:00`) |
+| **Bike Type (`Type`)** | **Wheel Color** | **Yellow Wheels:** Electric Bike • **White Wheels:** Regular Bike |
+| **Rider Sex (`Sex`)** | **Bike Frame** | **Straight Top Bar:** Male (`M`) • **Pink Curved Frame:** Female (`F`) |
+| **Helmet (`Helmet`)** | **Helmet Shape** | **Green Half-Circle** above the seat: Yes (`Y`) • **Nothing:** No (`N`) |
 
 ---
 
-## Controls & Interactions
+## Controls & Features
 
-### Keyboard Controls
-| Key | Action |
-| :--- | :--- |
-| **`0`** | **All Traffic (Default):** Displays both rush-hour and non-rush-hour cyclists in split lanes. |
-| **`1`** | **Rush Hour Only:** Filters for `8:00` and `16:00` traffic across the full road. |
-| **`2`** | **Non-Rush Hour Only:** Filters for all other hours across the full road. |
-| **`SPACE`** | **Pause / Resume:** Freezes or resumes traffic movement. |
+* **Filter by Time:** Click the buttons in the top bar (`0: ALL`, `1: 08:00 RUSH`, `2: 16:00 RUSH`, `3: OFF-PEAK`) or press keys **`0`**, **`1`**, **`2`**, **`3`**.
+* **Check Individual Bikes:** **Hover** over any bike to see its details, or **click** a bike to pin its info card while it moves (click the empty road to unpin).
+* **Pause / Play:** Press **`Space`** to pause or resume the traffic (the dot in the top-left turns green when playing and yellow when paused).
 
-### Mouse Controls
-* **Hover over a bike:** Highlights the bike with a white bounding box and displays a live tooltip at the cursor showing its CSV details (Type, Hour, Rider Sex, and Helmet status).
-* **Click a bike:** Locks onto the bike with a yellow highlight box so the info card follows it across the screen.
-* **Click another bike / empty road:** Switches the lock to the newly clicked bike, or clears the active selection if clicking empty asphalt.
+---
+
+## Design Process (SCAMPER Method)
+
+I used the **SCAMPER** method to improve the design step by step:
+
+* **Substitute:** Instead of using normal bar charts or pie charts, I used an animated road where each row of data is a moving bike.
+* **Combine:** I combined moving bikes (showing individual rows) with live stats in the HUD (showing overall totals and percentages) on the same screen.
+* **Adapt:** I adapted the straight men's bike frame into a pink curved `bezier()` line for the female bikes.
+* **Modify:** I split the road from 2 lanes into 3 lanes (`08:00`, `16:00`, and Off-Peak) so the 8 AM rush hour wasn't too crowded, and made the HUD text bigger so it's easy to read on screen.
+* **Put to Another Use:** I used basic Processing shapes (`arc`, `circle`, `ellipse`, `bezier`, and `line`) to represent data—like using wheel colors for electric bikes and a green arc for helmets.
+* **Eliminate:** Instead of a big text-heavy legend table, I drew one small example bike at the bottom with labels pointing to each part.
+* **Reverse / Rearrange:** Instead of just letting bikes ride past, I added controls so the user can pause the sketch, filter by lane, and click bikes to inspect their exact CSV data.
+
+---
+
+## Live Stats
+
+* **Top Bar:** Shows the status, clickable lane filter buttons, a **Helmet % Gauge**, a **Male/Female Bar**, and the count of visible riders and electric bikes.
+* **Lane Stat Boxes:** Small boxes on the right side of each lane showing how many bikes are in that lane.
+* **Bottom Key:** A small diagram at the bottom of the screen explaining what the colors and shapes mean.
+
+### AI Use & Credits
+
+* **AI Tool Used:** Google Gemini (used for debugging and layout feedback).
+* **How AI Was Used:**
+  * Helped troubleshoot style bleeding in Processing (`pushStyle()` / `popStyle()`) and scaling math for the `bezier()` curve.
+  * Helped check coordinate spacing for the HUD layout.
+* **My Own Work:** I came up with the visual concept, designed the bike illustrations, mapped the CSV data to the visuals, and wrote and assembled the sketch.

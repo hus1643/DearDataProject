@@ -16,7 +16,7 @@ class Dashboard {
     pushStyle();
     rectMode(CORNER);
     noStroke();
-    fill(170); // Asphalt
+    fill(170);
     rect(0, roadTop, width, roadBot - roadTop);
 
     // Top & bottom borders
@@ -128,7 +128,7 @@ class Dashboard {
     textSize(44);
     text("CYCLE FLOW MONITOR", 40, topH * 0.33);
 
-    // Interactive Filter Pills (Clickable + Keyboard synced)
+    // Interactive Filter (Clickable + Keyboard synced)
     String[] pillLabels = { "0: ALL", "1: 08:00 RUSH", "2: 16:00 RUSH", "3: OFF-PEAK" };
     float px = 24;
     float py = topH * 0.56;
@@ -192,7 +192,7 @@ class Dashboard {
     fill(255, 235, 60);
     text("ELECTRIC: " + activeElectric, barX + barW + 24, topH * 0.68);
 
-    // IN-LANE ROADSIDE TELEMETRY CARDS (Right edge of each lane) ---
+    // bike data info cards, right edge of each lane
     float laneH = (roadBot - roadTop) / 3.0;
     for (int i = 0; i < 3; i++) {
       boolean laneActive = (mode == 0 || mode == i + 1);
@@ -212,18 +212,21 @@ class Dashboard {
       text(laneTotals[i] + " bikes", cx + 10, cy + 7);
     }
 
-    //3. BOTTOM ANNOTATED BIKE BLUEPRINT KEY (roadBot + 8 to height)
+    // Bike blueprint
     float botY = roadBot + 8;
     float botH = height - botY;
     fill(28, 32, 38);
     noStroke();
     rect(0, botY, width, botH);
-
+    bikeBlueprint(botY,botH);
+    popStyle();
+  }
+  void bikeBlueprint(float botY, float botH){
     // annotated sample mini-bike on the bottom-left as a visual key
     float bx = 55;
     float by = botY + botH * 0.66;
     float bd = 20;
-
+    
     // Sample wheels (1 yellow electric, 1 white regular)
     stroke(0);
     strokeWeight(1.2);
@@ -240,7 +243,7 @@ class Dashboard {
     stroke(255);
     strokeWeight(1.5);
     line(bx + bd * 2, by, bx + bd * 1.5, by - bd * 1.5);
-
+    
     // Sample green helmet arc
     fill(0, 200, 0);
     stroke(0);
@@ -256,7 +259,6 @@ class Dashboard {
     textSize(21);
     text("Click any pill above or press [0–3] to filter lanes   •   [Space] Pause   •   [Click Bike] Pin details", bx + bd * 2.8, botY + botH * 0.72);
 
-    popStyle();
   }
   boolean handleHUDClick() {
     float topH = roadTop - 8;

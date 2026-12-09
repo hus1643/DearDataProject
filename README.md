@@ -1,4 +1,4 @@
-# Cycle Flow Monitor — Interactive Bicycle Traffic Visualization
+# Bicycle Commuter Visualization
 
 An interactive data visualization made in **Processing (Java)** that turns bicycle commuter survey data (`data.csv`, 129 rows) into an animated three-lane road with live stats.
 

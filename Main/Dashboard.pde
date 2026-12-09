@@ -6,10 +6,13 @@ class Dashboard {
       return false;
     }
 
-    if (mode == 1) return b.hour == 8;                       // Morning Rush
-    if (mode == 2) return b.hour == 16;                      // Afternoon Rush
-    if (mode == 3) return (b.hour != 8 && b.hour != 16);     // Off-Peak
-    return true;                                             // mode == 0 (All)
+    if (mode == 1) 
+      return b.hour == 8;                       // Morning Rush
+    if (mode == 2) 
+      return b.hour == 16;                      // Afternoon Rush
+    if (mode == 3) 
+      return (b.hour != 8 && b.hour != 16);     // Off-Peak
+    return true;                                // mode == 0 (All)
   }
 
   void drawRoad() {
@@ -41,10 +44,10 @@ class Dashboard {
     String[] labels = {
       "Lane 1: Morning Rush (08:00)",
       "Lane 2: Afternoon Rush (16:00)",
-      "Lane 3: Off-Peak (07:00 - 17:00)"
+      "Lane 3: Off-Peak"
     };
     fill(255, 220);
-    textSize(24);
+    textSize(20);
     textAlign(LEFT, TOP);
     for (int i = 0; i < 3; i++) {
       text(labels[i], 16, roadTop + laneHeight * i + 10);
@@ -119,19 +122,15 @@ class Dashboard {
     noStroke();
     rect(0, 0, width, topH);
 
-    // Title + Live Status Pulse Dot
+    // Live Status Pulse Dot
     fill(isPaused ? color(255, 190, 50) : color(0, 220, 110));
-    circle(26, topH * 0.34, 10);
 
     fill(255);
-    textAlign(LEFT, CENTER);
-    textSize(44);
-    text("CYCLE FLOW MONITOR", 40, topH * 0.33);
-
+ 
     // Interactive Filter (Clickable + Keyboard synced)
     String[] pillLabels = { "0: ALL", "1: 08:00 RUSH", "2: 16:00 RUSH", "3: OFF-PEAK" };
     float px = 24;
-    float py = topH * 0.56;
+    float py = topH * 0.5;
     float ph = 24;
     textSize(24);
     for (int i = 0; i < 4; i++) {
@@ -252,7 +251,7 @@ class Dashboard {
     // Callout Labels next to the blueprint bike
     fill(220);
     textAlign(LEFT, CENTER);
-    textSize(22);
+    textSize(24);
     text("Green Arc = Helmet   |   Pink Curve = Female / Straight = Male   |   Yellow Wheel = Electric (White = Regular)", bx + bd * 2.8, botY + botH * 0.36);
 
     fill(145, 160, 180);
@@ -260,15 +259,17 @@ class Dashboard {
     text("Click any pill above or press [0–3] to filter lanes   •   [Space] Pause   •   [Click Bike] Pin details", bx + bd * 2.8, botY + botH * 0.72);
 
   }
+  
+  // used Gemini to help me fix mouse co-ordinates bug, 
   boolean handleHUDClick() {
     float topH = roadTop - 8;
     float py = topH * 0.56;
     float ph = 24;
     if (mouseY < py || mouseY > py + ph) return false;
-
+    
     String[] pillLabels = { "0: ALL", "1: 08:00 RUSH", "2: 16:00 RUSH", "3: OFF-PEAK" };
     float px = 24;
-    textSize(21);
+    textSize(24);
     for (int i = 0; i < 4; i++) {
       float pw = textWidth(pillLabels[i]) + 22;
       if (mouseX >= px && mouseX <= px + pw) {
@@ -288,7 +289,7 @@ class Dashboard {
   void drawFPS() {
     pushStyle();
     fill(255);
-    textSize(33);
+    textSize(22);
     textAlign(RIGHT, TOP);
     text("FPS: " + nf(frameRate, 0, 1), width - 20, 15);
     popStyle();

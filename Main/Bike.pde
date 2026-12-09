@@ -30,25 +30,16 @@ class Bike {
     // frame
     line(x, y, x+diameter*barHeight, y-diameter*barHeight); // middle
     line(x+diameter*2, y, x+diameter*barHeight, y-diameter*barHeight); // right
-    // handbar
-    rect(x+diameter*barHeight, y-diameter*barHeight, diameter/2, diameter/10);
 
     // wheel
     drawWheels();
-    stroke(0);
-    //seat
-    line(x+diameter-(diameter/4), y, x, y-diameter);
-    ellipse(x, y-diameter, diameter/2, diameter/4);
-    //pedals
-    circle(x+diameter-(diameter/4), y, diameter/2);
-    circle(x+diameter-(diameter/4), y, diameter/4);
-
+    bikeParts(x, y, diameter, barHeight);
     popStyle();
   }
 
   // add spokes to the wheels
   void drawSpoke(PVector centre, float r) {
-    
+
     PVector core = new PVector((
       centre.x - r) + r,
       (centre.y));
@@ -93,7 +84,7 @@ class Bike {
     // handlebars
     float handleX = x + diameter * barHeight;
     float handleY = y - diameter * barHeight;
-    
+
     drawWheels();
     pushStyle();
     noFill();
@@ -110,18 +101,21 @@ class Bike {
     pushStyle();
     fill(255);
     stroke(0);
+    bikeParts(x, y, diameter, barHeight);
 
+    popStyle();
+  }
+
+  // draws handbar,  seat and pedals
+  void bikeParts(float x, float y, float diameter, float barHeight) {
     // handbar
     rect(x+diameter*barHeight, y-diameter*barHeight, diameter/2, diameter/10);
-
     //seat
     line(x+diameter-(diameter/4), y, x, y-diameter);
     ellipse(x, y-diameter, diameter/2, diameter/4);
     //pedals
     circle(x+diameter-(diameter/4), y, diameter/2);
     circle(x+diameter-(diameter/4), y, diameter/4);
-    // curved step-through tube
-    popStyle();
   }
   void drawWheels() {
     pushStyle();

@@ -5,8 +5,8 @@ boolean isPaused = false;
 Bike selectedBike = null;
 
 void setup() {
-  size(1800, 1400,P2D);
-
+  // P2D improves FPS
+  size(1400, 800,P2D);
   rectMode(CENTER);
 
   view = new Dashboard();
